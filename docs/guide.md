@@ -1,11 +1,13 @@
 # WeChat (WebOT) Channel Plugin Guide
 
+English | [简体中文](./guide.zh.md) · [Back to README](../README.md)
+
 This guide covers installing, configuring, and operating `openclaw-wechat-webot` with the public [WeChat WebOT](https://wechatwe.bot) platform. For platform API references, visit [https://docs.wechatwe.bot](https://docs.wechatwe.bot).
 
 ## Requirements
 
 - Node.js `>=22.13.0`
-- A valid WeChat WebOT `deviceId`, `accountId`, and `apiKey`
+- A valid WeChat WebOT `deviceId`, `accountId`, and `apiKey` (available via [https://wechatwe.bot](https://wechatwe.bot))
 - Network access to either:
   - Cloud API: `https://api.wechatwe.bot`
   - Local API: `http://127.0.0.1:28781`
