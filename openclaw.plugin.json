@@ -1,0 +1,102 @@
+{
+  "id": "wechat-webot",
+  "name": "WeChat (WebOT)",
+  "description": "Connect OpenClaw to WeChat via the public WeChat WebOT Stream API (webot.stream.v1).",
+  "version": "0.1.0",
+  "channels": ["wechat-webot"],
+  "contracts": {
+    "tools": [
+      "wechat_webot_list_conversations",
+      "wechat_webot_list_contacts",
+      "wechat_webot_list_chatrooms",
+      "wechat_webot_list_chatroom_members",
+      "wechat_webot_read_self_profile",
+      "wechat_webot_send_media"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "channelConfigs": {
+    "wechat-webot": {
+      "label": "WeChat (WebOT)",
+      "description": "WeChat WebOT Stream channel configuration supporting Cloud and Local modes and multiple accounts.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "mode": { "type": "string", "enum": ["cloud", "local"] },
+          "baseUrl": { "type": "string" },
+          "deviceId": { "type": "string" },
+          "accountId": { "type": "string" },
+          "apiKey": { "type": "string" },
+          "consumerId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+          "dmPolicy": { "type": "string", "enum": ["open", "allowlist", "disabled"] },
+          "allowFrom": { "type": "array", "items": { "type": "string" } },
+          "groupPolicy": { "type": "string", "enum": ["open", "allowlist", "disabled"] },
+          "groupAllowFrom": { "type": "array", "items": { "type": "string" } },
+          "requireMention": { "type": "boolean" },
+          "pollIntervalMs": { "type": "integer", "minimum": 100 },
+          "pollTimeoutMs": { "type": "integer", "minimum": 1000 },
+          "rpcTimeoutMs": { "type": "integer", "minimum": 1000 },
+          "defaultAccount": { "type": "string" },
+          "accounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "label": { "type": "string" },
+                "mode": { "type": "string", "enum": ["cloud", "local"] },
+                "baseUrl": { "type": "string" },
+                "deviceId": { "type": "string" },
+                "accountId": { "type": "string" },
+                "apiKey": { "type": "string" },
+                "consumerId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+                "dmPolicy": { "type": "string", "enum": ["open", "allowlist", "disabled"] },
+                "allowFrom": { "type": "array", "items": { "type": "string" } },
+                "groupPolicy": { "type": "string", "enum": ["open", "allowlist", "disabled"] },
+                "groupAllowFrom": { "type": "array", "items": { "type": "string" } },
+                "requireMention": { "type": "boolean" },
+                "pollIntervalMs": { "type": "integer", "minimum": 100 },
+                "pollTimeoutMs": { "type": "integer", "minimum": 1000 },
+                "rpcTimeoutMs": { "type": "integer", "minimum": 1000 }
+              }
+            }
+          }
+        }
+      },
+      "uiHints": {
+        "apiKey": {
+          "label": "WebOT API Key",
+          "help": "Bearer API key used to open a webot.stream.v1 ticket.",
+          "sensitive": true
+        },
+        "deviceId": {
+          "label": "Device ID",
+          "help": "Target WeChat WebOT deviceId."
+        },
+        "accountId": {
+          "label": "WeChat Account ID",
+          "help": "Target WeChat accountId bound to the device."
+        },
+        "baseUrl": {
+          "label": "API Base URL",
+          "help": "Defaults to https://api.wechatwe.bot (cloud) or http://127.0.0.1:28781 (local)."
+        },
+        "consumerId": {
+          "label": "Stream Consumer ID",
+          "help": "Unique 16-64 char ID ([A-Za-z0-9_-]). Reusing an occupied ID returns 409."
+        },
+        "accounts.*.apiKey": {
+          "label": "Account WebOT API Key",
+          "sensitive": true
+        }
+      }
+    }
+  }
+}

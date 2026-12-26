@@ -1,0 +1,77 @@
+{
+  "name": "openclaw-wechat-webot",
+  "version": "0.1.0",
+  "description": "Standalone third-party OpenClaw channel plugin for WeChat via WeChat WebOT public stream API (webot.stream.v1).",
+  "license": "MIT",
+  "author": "Dalven Istari",
+  "homepage": "https://docs.wechatwe.bot",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./setup-entry": {
+      "types": "./dist/setup-entry.d.ts",
+      "default": "./dist/setup-entry.js"
+    },
+    "./secret-contract-api": {
+      "types": "./dist/secret-contract-api.d.ts",
+      "default": "./dist/secret-contract-api.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "index.ts",
+    "setup-entry.ts",
+    "secret-contract-api.ts",
+    "src/",
+    "types/",
+    "openclaw.plugin.json",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "npm run clean && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.5.0"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.14",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "wechat-webot",
+      "label": "WeChat (WebOT)",
+      "selectionLabel": "WeChat via WebOT Stream",
+      "docsPath": "docs/guide.md"
+    }
+  }
+}
